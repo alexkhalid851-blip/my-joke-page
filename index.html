@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Surprise!</title>
+    <style>
+        body { background-color: #000; color: white; text-align: center; font-family: sans-serif; }
+        video { width: 80%; max-width: 800px; margin-top: 50px; }
+        #message { display: none; font-size: 3rem; margin-top: 20px; color: #00ff00; }
+    </style>
+</head>
+<body>
+
+    <video id="prankVideo" controls autoplay>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <div id="message">
+        🎉 You've been pranked by Khalid! 🎉
+    </div>
+
+    <script>
+        const video = document.getElementById('prankVideo');
+        const message = document.getElementById('message');
+
+        video.onended = function() {
+            video.style.display = 'none'; // Hide video
+            message.style.display = 'block'; // Show message
+        };
+    </script>
+</body>
+</html>
